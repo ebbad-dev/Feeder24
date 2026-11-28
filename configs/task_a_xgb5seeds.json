@@ -1,0 +1,66 @@
+{
+ "name": "task_a_xgb5seeds",
+ "feature_set": "base27",
+ "members": [
+  {
+   "kind": "xgb",
+   "params": {
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "random_state": 42
+   }
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "random_state": 1
+   }
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "random_state": 2
+   }
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "random_state": 3
+   }
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "random_state": 4
+   }
+  }
+ ]
+}

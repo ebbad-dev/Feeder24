@@ -28,7 +28,7 @@ def _estimator(kind, params, task):
     if kind == "hgb":
         return (HistGradientBoostingClassifier if task == "a" else HistGradientBoostingRegressor)(random_state=42, **params)
     if kind == "xgb":
-        return (xgb.XGBClassifier(n_jobs=-1, random_state=42, eval_metric="logloss", **params) if task == "a"
+        return (xgb.XGBClassifier(n_jobs=-1, eval_metric="logloss", **{"random_state": 42, **params}) if task == "a"
                 else xgb.XGBRegressor(n_jobs=-1, random_state=42, **params))
     if kind == "logreg":          # scaled inside the pipeline (fit-fold statistics only)
         from sklearn.linear_model import LogisticRegression
