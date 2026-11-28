@@ -69,7 +69,7 @@ def one_case(i, Dhat, Dreal, supply, lib, ctx, variants):
             plan = np.zeros_like(Dhat, int)
         elif name == "old_greedy_m2":
             plan = old_greedy(Dhat, supply, ctx)
-        elif name == "oracle_real_demand":
+        elif name.startswith("oracle_real_demand"):
             plan = plan_day(Dreal, supply, ctx["sidx"], ctx["w"], ctx["crit"], np.ones((1,) + Dhat.shape), n_scen=1, **kw)
         else:
             plan = plan_day(Dhat, supply, ctx["sidx"], ctx["w"], ctx["crit"], lib, seed=i, **kw)
@@ -77,7 +77,7 @@ def one_case(i, Dhat, Dreal, supply, lib, ctx, variants):
     return out
 
 
-def main(roll_name="b_rolling_task_b_baseline_v0_reproduction", n_profiles=3, half="all"):
+def main(roll_name="b_rolling_task_b_baseline_v0_reproduction", n_profiles=3, half="all", mode="v1"):
     ctx = context(); roll = pd.read_pickle(PROC / f"{roll_name}.pkl")
     days = sorted(roll["date_d"].unique()); lib_days = [d for d in days if d < pd.Timestamp("2026-06-01")]; val_days = [d for d in days if d >= pd.Timestamp("2026-06-01")]
     pred, real = day_matrices(roll, ctx["fids"], days); idx = {d: i for i, d in enumerate(days)}
@@ -93,15 +93,25 @@ def main(roll_name="b_rolling_task_b_baseline_v0_reproduction", n_profiles=3, ha
     print(f"{len(val_days)} validation days x {n_profiles} supply profiles = {len(cases)} cases (proxy supply)")
     variants = {"no_shed": {}, "old_greedy_m2": {}, "planner_K8": {"n_scen": 8, "max_iter": 40}, "planner_K16": {"n_scen": 16, "max_iter": 40},
                 "oracle_real_demand": {"max_iter": 40}}
+    if mode == "v2":       # same cases (same seeds), production-v1 planner vs beam-search planners
+        variants = {"no_shed": {}, "old_greedy_m2": {}, "planner_v1_K8_it30": {"n_scen": 8, "max_iter": 30},
+                    "beam_K8_w32": {"n_scen": 8, "max_iter": 30, "beam_width": 32}, "beam_K16_w32": {"n_scen": 16, "max_iter": 30, "beam_width": 32},
+                    "beam_K8_w96": {"n_scen": 8, "max_iter": 30, "beam_width": 96},
+                    "oracle_real_demand": {"max_iter": 30}, "oracle_real_demand_beam": {"max_iter": 30, "beam_width": 96}}
     res = Parallel(n_jobs=-1)(delayed(one_case)(i, *c, lib, ctx, variants) for i, c in enumerate(cases))
-    df = pd.DataFrame([r for cs in res for r in cs]); df.to_csv(ROOT / "reports" / "task_c_validation_proxy.csv", index=False)
+    tag = "" if mode == "v1" else "_v2"
+    df = pd.DataFrame([r for cs in res for r in cs]); df.to_csv(ROOT / "reports" / f"task_c_validation_proxy{tag}.csv", index=False)
     g = df.groupby("variant").agg(cost=("cost", "mean"), p90=("cost", lambda s: s.quantile(.9)), overload_sh=("overload_station_hours", "mean"),
                                   planned_shed_h=("planned_shed_hours", "mean"), crit_lost=("critical_lost_to_breaker", "mean"),
                                   daily_extra=("daily_extra_hours", "mean"), consec_extra=("consecutive_extra_hours", "mean"),
-                                  pickup_fh=("pickup_feeder_hours", "mean"), secs=("secs", "mean")).round(2)
+                                  pickup_fh=("pickup_feeder_hours", "mean"), secs=("secs", "mean"),
+                                  std=("cost", "std"), worst=("cost", "max"), crit_pen=("critical_penalty", "mean"),
+                                  daily_pen=("daily_penalty", "mean"), consec_pen=("consecutive_penalty", "mean"),
+                                  unserved_overload=("unserved_overload", "mean")).round(2)
     base = g.loc["no_shed", "cost"]; g["vs_no_shed_%"] = (100 * (1 - g["cost"] / base)).round(1)
-    print(g.sort_values("cost").to_string()); (ROOT / "reports" / "task_c_validation_proxy_summary.json").write_text(g.reset_index().to_json(orient="records", indent=1))
+    print(g.sort_values("cost").to_string()); (ROOT / "reports" / f"task_c_validation_proxy{tag}_summary.json").write_text(g.reset_index().to_json(orient="records", indent=1))
 
 
 if __name__ == "__main__":
-    main(*(sys.argv[1:2] or ["b_rolling_task_b_baseline_v0_reproduction"]), *([int(sys.argv[2])] if len(sys.argv) > 2 else []))
+    a = sys.argv[1:]
+    main(a[0] if a else "b_rolling_task_b_baseline_v0_reproduction", int(a[1]) if len(a) > 1 else 3, "all", a[2] if len(a) > 2 else "v1")

@@ -54,7 +54,42 @@ def _neighbors(P, free, order, hours):
     return np.array(out)
 
 
-def optimize_station(D_scen, supply, w, crit, cfg=CFG, max_iter=60, starts=None):
+def beam_station(D_scen, supply, w, crit, cfg=CFG, width=64):
+    """Beam search over hours.  Every replay cost term accrues hour by hour (rule 5/6 charges fall on the hour the limit is
+    exceeded), so the exact expected cost of a partial plan is known after each hour.  Action = subset of free feeders shed
+    in that hour (all 2^free subsets).  State per beam entry (exact): planned run, per-scenario off run and off count."""
+    K, F, H = D_scen.shape; crit_b = np.asarray(crit).astype(bool); free = np.where(~crit_b)[0]; nf = len(free)
+    acts = np.zeros((2 ** nf, F), bool)
+    for a in range(2 ** nf):
+        acts[a, free] = [(a >> j) & 1 for j in range(nf)]
+    wD = D_scen * np.asarray(w)[None, :, None]
+    # beam arrays: plans (B,F,H), run_pl (B,F), run_off (B,K,F), off_tot (B,K,F), cost (B,K)
+    plans = np.zeros((1, F, H), bool); run_pl = np.zeros((1, F)); run_off = np.zeros((1, K, F)); off_tot = np.zeros((1, K, F)); cost = np.zeros((1, K))
+    for h in range(H):
+        B, A = plans.shape[0], acts.shape[0]
+        pl = np.broadcast_to(acts[None], (B, A, F))                                           # (B,A,F)
+        rp = np.broadcast_to(run_pl[:, None, :], (B, A, F))
+        back = (~pl) & (rp > 0)
+        mult = np.where(back, 1.0 + cfg.pickup_per_hour * np.minimum(rp, cfg.pickup_cap_hours), 1.0)
+        draw = np.where(pl[:, :, None, :], 0.0, D_scen[None, None, :, :, h] * mult[:, :, None, :])    # (B,A,K,F)
+        brk = draw.sum(-1) > supply[h] + cfg.tolerance                                         # (B,A,K)
+        off = pl[:, :, None, :] | brk[..., None]                                               # (B,A,K,F)
+        basis = off if cfg.overload_counts_as_off else np.broadcast_to(pl[:, :, None, :], off.shape)
+        ro = np.where(basis, run_off[:, None] + 1, 0); ot = off_tot[:, None] + basis
+        step = (wD[None, None, :, :, h] * off).sum(-1)
+        step = step + cfg.consecutive_penalty * (ro > cfg.consecutive_limit_hours).sum(-1)
+        step = step + cfg.daily_penalty * ((ot > cfg.daily_limit_hours) & basis).sum(-1)
+        c = cost[:, None] + step                                                               # (B,A,K)
+        flat = c.mean(-1).ravel(); keep = np.argsort(flat, kind="stable")[: min(width, flat.size)]
+        bi, ai = np.unravel_index(keep, (B, A))
+        plans = plans[bi].copy(); plans[:, :, h] = acts[ai]
+        run_pl = np.where(acts[ai], run_pl[bi] + 1, 0.0)
+        run_off, off_tot, cost = ro[bi, ai], ot[bi, ai], c[bi, ai]
+    j = int(np.argmin(cost.mean(-1)))
+    return plans[j].astype(int), float(cost[j].mean())
+
+
+def optimize_station(D_scen, supply, w, crit, cfg=CFG, max_iter=60, starts=None, beam_width=0):
     """D_scen (K,F,H) planning scenarios; returns plan (F,H) minimising the mean exact replay cost over the scenarios."""
     K, F, H = D_scen.shape
     free = [i for i in range(F) if not crit[i]]
@@ -70,6 +105,8 @@ def optimize_station(D_scen, supply, w, crit, cfg=CFG, max_iter=60, starts=None)
                 break
             G[i, h] = 1; excess -= mean_d[i, h]
     inits.append(G)
+    if beam_width:
+        inits.append(beam_station(D_scen, supply, w, crit, cfg, beam_width)[0])
     best_plan, best_cost = None, np.inf
     for P in inits:
         cur = batch_cost(P[None], D_scen, supply, w, crit, cfg).mean()
@@ -89,7 +126,7 @@ def optimize_station(D_scen, supply, w, crit, cfg=CFG, max_iter=60, starts=None)
     return best_plan, best_cost
 
 
-def plan_day(Dhat, supply, station_idx, w, crit, residual_library, n_scen=12, cfg=CFG, seed=0, max_iter=60):
+def plan_day(Dhat, supply, station_idx, w, crit, residual_library, n_scen=12, cfg=CFG, seed=0, max_iter=60, beam_width=0):
     """Dhat (F,H) point forecast, supply (S,H), residual_library (N,F,H) of real/forecast ratios from earlier days.
     Scenario = forecast x ratio matrix of a random historical day (keeps cross-feeder / cross-hour error correlation)."""
     rng = np.random.default_rng(seed)
@@ -98,7 +135,7 @@ def plan_day(Dhat, supply, station_idx, w, crit, residual_library, n_scen=12, cf
     scen = Dhat[None] * residual_library[idx]                                       # (K,F,H)
     from joblib import Parallel, delayed
     jobs = [np.where(station_idx == s)[0] for s in range(S)]
-    res = Parallel(n_jobs=min(S, 8))(delayed(optimize_station)(scen[:, m, :], supply[s], np.asarray(w)[m], np.asarray(crit)[m], cfg, max_iter) for s, m in enumerate(jobs))
+    res = Parallel(n_jobs=min(S, 8))(delayed(optimize_station)(scen[:, m, :], supply[s], np.asarray(w)[m], np.asarray(crit)[m], cfg, max_iter, None, beam_width) for s, m in enumerate(jobs))
     plan = np.zeros((F, H), int)
     for m, (P, _) in zip(jobs, res):
         plan[m] = P
