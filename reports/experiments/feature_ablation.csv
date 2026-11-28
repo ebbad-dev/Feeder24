@@ -1,0 +1,10 @@
+comparison,metric,mean_diff,ci95_low,ci95_high
+v1_leaky_recency/xgb_base minus v2_fixed/xgb_base,ROC_AUC,-0.00124,-0.00423,0.0016
+v2_fixed/xgb_base minus v2_fixed/xgb_base,ROC_AUC,0.0,0.0,0.0
+v2_fixed+extras/xgb_base minus v2_fixed/xgb_base,ROC_AUC,0.00017,-0.00426,0.00501
+v2_no_complaints/xgb_base minus v2_fixed/xgb_base,ROC_AUC,-0.00053,-0.00433,0.00351
+v2_no_weather/xgb_base minus v2_fixed/xgb_base,ROC_AUC,-0.00572,-0.01264,0.00176
+v2_fixed/hgb_base minus v2_fixed/xgb_base,ROC_AUC,0.00306,-0.0038,0.01056
+v2_fixed/extratrees minus v2_fixed/xgb_base,ROC_AUC,0.00143,-0.00639,0.00955
+v2_fixed/logreg minus v2_fixed/xgb_base,ROC_AUC,-0.02995,-0.04222,-0.01813
+v2_fixed/smoothed_rate minus v2_fixed/xgb_base,ROC_AUC,-0.0259,-0.03685,-0.01496

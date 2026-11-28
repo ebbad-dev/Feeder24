@@ -57,3 +57,32 @@ def add_a_extras(X, hist, trips):
     alld["net_trips_7d"] = alld["net_trips"].rolling("7D", closed="left").sum()
     out = out.merge(alld[["net_trips_1d", "net_trips_7d"]].reset_index(), on="date_d", how="left")
     return out
+
+
+WX_COLS_A = ["temp_mean", "temp_max", "hum_mean", "wind_max", "rain_sum", "cloud_mean"]
+WX_COLS_B = ["temp_c", "humidity", "wind_kmh", "rain_mm", "cloud_pct"]
+
+
+def forecast_like(wx_raw, sigma, seed=0):
+    """Observed weather + iid hourly noise with the per-variable sigma estimated from the test files (reports/forecast_noise_estimate.json).
+    Used ONLY for target-day weather in training/validation so the inputs match the test contract (target day = forecast)."""
+    w = wx_raw.copy(); rng = np.random.default_rng(seed)
+    for c, s in sigma.items():
+        v = pd.to_numeric(w[c]) + rng.normal(0, s, len(w))
+        lo, hi = (0, 100) if c in ("humidity", "cloud_pct") else (0, None) if c in ("wind_kmh", "rain_mm") else (None, None)
+        w[c] = np.clip(v, lo, hi)
+    return w
+
+
+def replace_target_weather_a(XA, wx_fc):
+    """Swap Task A target-block weather columns for ones built from forecast-like weather (history features untouched)."""
+    nb = core.weather_by_block(wx_fc)
+    return XA.drop(columns=WX_COLS_A).merge(nb, on=["date_d", "block"], how="left")
+
+
+def replace_target_weather_b(XB, wx_fc):
+    """Swap Task B target-hour weather columns (temp_mean7 = observed history stays)."""
+    wh = core.weather_hourly(wx_fc)
+    X = XB.drop(columns=WX_COLS_B).assign(ts_pkt=XB["date_d"] + pd.to_timedelta(XB["hour"].astype(int), unit="h")).merge(wh, on="ts_pkt", how="left")
+    X["temp_delta"] = X["temp_c"] - X["temp_mean7"]
+    return X.drop(columns="ts_pkt")
