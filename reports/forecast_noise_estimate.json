@@ -1,0 +1,10 @@
+{
+ "method": "var(hourly diff | forecast) - var(hourly diff | observed) = 2 sigma^2, test weather.csv only (inputs, not labels)",
+ "sigma": {
+  "temp_c": 0.659,
+  "humidity": 5.742,
+  "wind_kmh": 2.855,
+  "rain_mm": 0.223,
+  "cloud_pct": 10.124
+ }
+}

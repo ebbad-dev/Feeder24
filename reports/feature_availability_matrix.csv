@@ -1,0 +1,21 @@
+task,feature,source,observation_window,available_at_prediction_time,notes
+A,block,task_a_rows,target,yes,row key
+A,complaints_00,task_a_rows.complaints_24h (test) / previous day block-3 complaints_24h (train),24h ending 00:00 of d,yes,lineage verified (C11)
+A,trips_day_7d,trip_log,"[d-7, d) PKT, same window_id",yes,rolling 7D closed=left
+A,shed_h_7d,shedding_log,"[d-7, d) PKT, same window_id",yes,
+A,rel_mean_7d / rel_max_7d / rel_same_block_7d,meter_readings (clean hours) / capacity,"[d-7, d) PKT, same window_id",yes,capacity is static metadata
+A,trips_1d,trip_log,"[d-1, d)",yes,
+A,days_since_trip,trip_log,"[d-7, d) PKT, same window_id",yes (v2),"v1 used unlimited lookback in training (max 128) - fixed: cap 7, sentinel 8"
+A,trip_in_7d,trip_log,"[d-7, d) PKT, same window_id",yes (v2),new indicator
+A,trips_same_block_7d,trip_log,"[d-7, d) PKT, same window_id",yes,
+A,"temp_mean,temp_max,hum_mean,wind_max,rain_sum,cloud_mean",weather.csv,target-day block,yes - FORECAST at test,"train = observed; covariate shift documented, forecast-like validation"
+"A,B","is_holiday, ramadan, dow, month",calendar.csv,target day,yes,shared static file
+"A,B","grid_station,category,critical,capacity_mw,transformer_age_years,loss_band,priority_weight",feeders.csv,static,yes,shared static file
+B,hour,task_b_rows,target,yes,row key
+B,"lag_med7_h, lag_mean7_h",meter_readings clean hours,"[d-7, d) PKT, same window_id",yes,"same hour, rolling 7D closed=left"
+B,lag_1d_h,meter_readings clean hours,d-1 same hour,yes,NaN if previous day missing
+B,"lag_level7, lag_shape",derived from lag_med7_h,"[d-7, d) PKT, same window_id",yes,
+B,"temp_c,humidity,wind_kmh,rain_mm,cloud_pct",weather.csv,target hour,yes - FORECAST at test,see above
+B,"temp_mean7, temp_delta",weather.csv history (observed),"[d-7, d) PKT, same window_id",yes,
+C,available_mw,station_supply.csv,target day,yes,given input
+C,demand scenarios,Task B forecast x residual library (out-of-sample real/forecast ratios Apr-Jun 2026 training data),train only,yes,no test labels used

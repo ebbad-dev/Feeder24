@@ -1,12 +1,12 @@
 {
   "feeder_hours": 459432,
-  "status_clean": 384417,
-  "status_fully_off": 28162,
-  "status_partly_off": 21123,
-  "status_first_hour_back": 16766,
+  "status_clean": 384447,
+  "status_fully_off": 28092,
+  "status_partly_off": 21193,
+  "status_first_hour_back": 16735,
   "status_missing_reading": 4742,
-  "status_zero_unexplained": 4222,
-  "clean_share": 0.8367223005798464,
+  "status_zero_unexplained": 4223,
+  "clean_share": 0.8367875986000104,
   "kw_converted_hours": 38514,
   "kw_periods": {
     "F04": {
@@ -46,5 +46,5 @@
     }
   },
   "XA_rows": 76572,
-  "XB_rows": 378808
+  "XB_rows": 378838
 }

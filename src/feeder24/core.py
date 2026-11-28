@@ -115,7 +115,10 @@ def build_a_features(rows, hist_std, trips_parsed, wx_raw, cap, cal, feed_static
         g = g.set_index("date_d")
         r = pd.DataFrame({f"{c}_7d": getattr(g[c].rolling("7D", closed="left"), how)() for c, how in roll_cols.items()})
         r["trips_1d"] = g["trips_day"].rolling("1D", closed="left").sum()
-        r["days_since_trip"] = (g.index.to_series() - pd.Series(g.index.where(g["trips_day"] > 0), index=g.index).ffill().shift(1)).dt.days
+        dst = (g.index.to_series() - pd.Series(g.index.where(g["trips_day"] > 0), index=g.index).ffill().shift(1)).dt.days
+        # v2: only a trip inside the 7-day history [d-7, d) is visible at test time -> cap; 8 = "no trip in the window" sentinel
+        r["days_since_trip"] = dst.where(dst <= 7, 8).fillna(8)
+        r["trip_in_7d"] = (dst <= 7).astype(int)
         parts.append(r.assign(feeder_id=fid).reset_index())
     hf = pd.concat(parts)
     X = rows.merge(hf, on=["feeder_id", "date_d"], how="left")
