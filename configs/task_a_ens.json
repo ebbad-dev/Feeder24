@@ -1,0 +1,7 @@
+{
+  "name": "task_a_hgb_xgb_blend", "feature_set": "base27",
+  "members": [
+    {"kind": "hgb", "params": {"learning_rate": 0.05, "max_iter": 300, "min_samples_leaf": 50, "l2_regularization": 1.0}},
+    {"kind": "xgb", "params": {"n_estimators": 400, "learning_rate": 0.05, "max_depth": 4, "subsample": 0.8, "colsample_bytree": 0.8, "min_child_weight": 5}}
+  ]
+}

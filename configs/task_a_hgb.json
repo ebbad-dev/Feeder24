@@ -1,0 +1,6 @@
+{
+  "name": "task_a_hgb_baseline", "feature_set": "base27",
+  "members": [
+    {"kind": "hgb", "params": {"learning_rate": 0.05, "max_iter": 300, "min_samples_leaf": 50, "l2_regularization": 1.0}}
+  ]
+}

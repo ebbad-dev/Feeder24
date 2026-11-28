@@ -1,0 +1,8 @@
+{
+  "name": "task_b_baseline_v0_reproduction",
+  "feature_set": "base24",
+  "relative_target": false,
+  "members": [
+    {"kind": "hgb", "params": {"learning_rate": 0.08, "max_iter": 500, "max_leaf_nodes": 63, "min_samples_leaf": 40, "l2_regularization": 1.0}}
+  ]
+}
