@@ -117,7 +117,7 @@ def test_changing_unrelated_window_does_not_change_window_0(run1, fresh):
 
 def test_single_window_alone_matches_full_run(run1, fresh):
     d = _copy_with(fresh, "solo", lambda n, t: t[t["window_id"] == "3"] if "window_id" in t else t[t["row_id"].isin(
-        pd.read_csv(RAW / "test" / n.replace("sample_submission_", "task_").replace(".csv", "_rows.csv"), dtype=str).query("window_id == '3'")["row_id"])])
+        pd.read_csv(RAW / "test" / ("task_a_rows.csv" if n.endswith("_a.csv") else "task_b_rows.csv"), dtype=str).query("window_id == '3'")["row_id"])])
     r = run_pipeline(d, fresh, ROOT / "models", fresh / "out_solo", log=lambda *_: None)
     _same_window(run1, r, 3)
 

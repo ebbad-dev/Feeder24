@@ -136,7 +136,7 @@ def weather_hourly(wx_raw):
     w["ts_pkt"] = pd.to_datetime(w["ts_local"], format="%Y-%m-%d %H:%M")
     for c in ["temp_c", "humidity", "wind_kmh", "rain_mm", "cloud_pct"]:
         w[c] = pd.to_numeric(w[c])
-    return w[["ts_pkt", "temp_c", "humidity", "wind_kmh", "rain_mm", "cloud_pct"]].drop_duplicates("ts_pkt")
+    return w[["ts_pkt", "temp_c", "humidity", "wind_kmh", "rain_mm", "cloud_pct"]].drop_duplicates("ts_pkt").sort_values("ts_pkt")
 
 
 def build_b_features(rows, hist_std, wx_raw, cal, feed_static):
