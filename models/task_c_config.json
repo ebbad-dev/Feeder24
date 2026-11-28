@@ -1,0 +1,9 @@
+{
+ "n_scenarios": 8,
+ "max_iter": 30,
+ "seed": 0,
+ "library_days": 91,
+ "library_source": "b_rolling_task_b_baseline_v0_reproduction",
+ "planner": "scenario-based local search on exact replay cost; rules 5/6 priced, critical never shed",
+ "replay_interpretation": "off = planned or breaker hours count for rules 5/6; overload hour breaks the pickup streak"
+}
