@@ -1,0 +1,5 @@
+model,val_ROC_AUC,weekly_AUC_mean,weekly_AUC_std,PR_AUC,best_F1,cut_off,fit_s,task,validation
+0 Baseline: trip rate per feeder x block,0.7321,0.7358,0.0285,0.2466,0.3088,0.08,0.0,A,"time split: fit <2026-05-01, validate May-Jun 2026"
+1 LogisticRegression (balanced),0.7555,0.753,0.0251,0.2658,0.3228,0.73,1.2947,A,"time split: fit <2026-05-01, validate May-Jun 2026"
+2 HistGradientBoosting,0.7954,0.7886,0.0229,0.3556,0.3732,0.23,1.9385,A,"time split: fit <2026-05-01, validate May-Jun 2026"
+3 XGBoost,0.7972,0.7895,0.0247,0.3625,0.3682,0.19,2.8737,A,"time split: fit <2026-05-01, validate May-Jun 2026"

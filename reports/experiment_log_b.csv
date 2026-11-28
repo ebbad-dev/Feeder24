@@ -1,0 +1,5 @@
+model,val_RMSE,val_MAE,val_R2,fit_s,task
+0 Baseline: 7-day median same hour,1.0204,0.5985,0.7086,0.0,B
+1 Ridge,0.8868,0.5786,0.7799,3.3549,B
+2 HistGradientBoosting,0.5155,0.3197,0.9256,46.0582,B
+3 XGBoost,0.5142,0.314,0.926,37.4168,B
