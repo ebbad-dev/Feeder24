@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#101B2A"/>
+  <!-- 24-hour outer precision ring -->
+  <circle cx="32" cy="32" r="24" stroke="#29B8C5" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- Feeder branch conductors from central grid-station bus -->
+  <path d="M32 32 L16 18 M32 32 L48 18 M32 32 L14 36 M32 32 L50 36 M32 32 L32 50" stroke="#29B8C5" stroke-width="2.2" stroke-linecap="square"/>
+  <!-- Central grid-station transformer node -->
+  <rect x="26" y="26" width="12" height="12" rx="2" fill="#101B2A" stroke="#F3F5F6" stroke-width="2.2"/>
+  <rect x="29.5" y="29.5" width="5" height="5" fill="#29B8C5"/>
+  <!-- Downstream feeder terminal nodes -->
+  <circle cx="16" cy="18" r="3" fill="#319B7A"/>
+  <circle cx="48" cy="18" r="3" fill="#29B8C5"/>
+  <circle cx="14" cy="36" r="3" fill="#E6AA40"/>
+  <circle cx="50" cy="36" r="3" fill="#29B8C5"/>
+  <circle cx="32" cy="50" r="3" fill="#319B7A"/>
+</svg>

@@ -10,3 +10,7 @@ scipy==1.18.1
 seaborn==0.13.2
 streamlit==1.67.0
 xgboost==3.4.1
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+starlette==1.10.0

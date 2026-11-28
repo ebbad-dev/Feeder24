@@ -1,0 +1,5 @@
+{
+  "name": "FEEDER-24 — Distribution Intelligence Console",
+  "description": "Day-ahead electrical distribution forecasting, trip-risk assessment, and intelligent load-shedding decision-support platform for Lahore Distribution Company (LDC).",
+  "requestFramePermissions": []
+}

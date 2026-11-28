@@ -6,3 +6,12 @@ __pycache__/
 .pytest_cache/
 reports/*.log
 reports/*.err
+ui/node_modules/
+ui/dist/
+outputs/ui_runs/
+feeder24.zip
+models/registry/
+ui/npm_install.log
+ui/pip.log
+outputs/api_server.*
+ui/public/assets/aistudio/
