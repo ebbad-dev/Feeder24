@@ -1,117 +1,117 @@
 {
  "config": "task_a_xgb",
  "feature_set": "base27",
- "n_features": 27,
+ "n_features": 28,
  "cutoff": 0.22,
  "cutoff_f1_plateau": [
-  0.21,
-  0.27
+  0.18,
+  0.23
  ],
  "pooled": {
-  "ROC_AUC": 0.7928424058375058,
-  "PR_AUC": 0.3392202260395114,
-  "F1": 0.3539467068878834,
-  "precision": 0.37091675447839834,
-  "recall": 0.3384615384615385,
-  "tn": 12923,
-  "fp": 597,
-  "fn": 688,
-  "tp": 352,
+  "ROC_AUC": 0.7918965848315886,
+  "PR_AUC": 0.33733015360244656,
+  "F1": 0.3517486061834769,
+  "precision": 0.37191854233654875,
+  "recall": 0.33365384615384613,
+  "tn": 12934,
+  "fp": 586,
+  "fn": 693,
+  "tp": 347,
   "n": 14560,
   "trip_rate": 0.07142857142857142
  },
  "per_origin": {
   "2026-04-01": {
-   "ROC_AUC": 0.7391138951586315,
-   "PR_AUC": 0.19945602831017717,
-   "F1": 0.23391812865497075,
-   "precision": 0.31496062992125984,
-   "recall": 0.18604651162790697,
-   "tn": 4498,
-   "fp": 87,
-   "fn": 175,
-   "tp": 40,
+   "ROC_AUC": 0.741861986761685,
+   "PR_AUC": 0.20482002204836935,
+   "F1": 0.2188449848024316,
+   "precision": 0.3157894736842105,
+   "recall": 0.16744186046511628,
+   "tn": 4507,
+   "fp": 78,
+   "fn": 179,
+   "tp": 36,
    "n": 4800,
    "trip_rate": 0.04479166666666667
   },
   "2026-05-01": {
-   "ROC_AUC": 0.795749453376832,
-   "PR_AUC": 0.30189450131794754,
-   "F1": 0.30427892234548337,
-   "precision": 0.35036496350364965,
-   "recall": 0.2689075630252101,
-   "tn": 4425,
-   "fp": 178,
-   "fn": 261,
-   "tp": 96,
+   "ROC_AUC": 0.7961054506529964,
+   "PR_AUC": 0.30236476747009866,
+   "F1": 0.32300163132137033,
+   "precision": 0.38671875,
+   "recall": 0.2773109243697479,
+   "tn": 4446,
+   "fp": 157,
+   "fn": 258,
+   "tp": 99,
    "n": 4960,
    "trip_rate": 0.0719758064516129
   },
   "2026-06-01": {
-   "ROC_AUC": 0.8001628706268595,
-   "PR_AUC": 0.4258215383881638,
-   "F1": 0.4251968503937008,
-   "precision": 0.39416058394160586,
-   "recall": 0.46153846153846156,
-   "tn": 4000,
-   "fp": 332,
-   "fn": 252,
-   "tp": 216,
+   "ROC_AUC": 0.7958671701746495,
+   "PR_AUC": 0.41970299963300495,
+   "F1": 0.41125121241513096,
+   "precision": 0.3765541740674956,
+   "recall": 0.452991452991453,
+   "tn": 3981,
+   "fp": 351,
+   "fn": 256,
+   "tp": 212,
    "n": 4800,
    "trip_rate": 0.0975
   }
  },
- "brier": 0.05638135224580765,
+ "brier": 0.0564822182059288,
  "calibration_deciles": [
   {
    "bin": 0,
-   "mean_pred": 0.0106,
+   "mean_pred": 0.0108,
    "actual_rate": 0.0103
   },
   {
    "bin": 1,
-   "mean_pred": 0.017,
-   "actual_rate": 0.0144
+   "mean_pred": 0.0169,
+   "actual_rate": 0.0151
   },
   {
    "bin": 2,
-   "mean_pred": 0.0223,
-   "actual_rate": 0.0261
+   "mean_pred": 0.0219,
+   "actual_rate": 0.0192
   },
   {
    "bin": 3,
-   "mean_pred": 0.0275,
-   "actual_rate": 0.0288
+   "mean_pred": 0.0273,
+   "actual_rate": 0.0295
   },
   {
    "bin": 4,
-   "mean_pred": 0.034,
-   "actual_rate": 0.0316
-  },
-  {
-   "bin": 5,
-   "mean_pred": 0.043,
+   "mean_pred": 0.0341,
    "actual_rate": 0.0364
   },
   {
+   "bin": 5,
+   "mean_pred": 0.0432,
+   "actual_rate": 0.0385
+  },
+  {
    "bin": 6,
-   "mean_pred": 0.0567,
-   "actual_rate": 0.0591
+   "mean_pred": 0.0568,
+   "actual_rate": 0.0563
   },
   {
    "bin": 7,
-   "mean_pred": 0.0804,
-   "actual_rate": 0.079
+   "mean_pred": 0.0802,
+   "actual_rate": 0.0893
   },
   {
    "bin": 8,
-   "mean_pred": 0.1325,
-   "actual_rate": 0.1339
+   "mean_pred": 0.133,
+   "actual_rate": 0.1229
   },
   {
    "bin": 9,
-   "mean_pred": 0.305,
-   "actual_rate": 0.2946
+   "mean_pred": 0.3072,
+   "actual_rate": 0.2967
   }
  ],
  "subgroups": {
@@ -120,25 +120,25 @@
     "block": "0",
     "n": 3640,
     "trip_rate": 0.0396,
-    "ROC_AUC": 0.7554
+    "ROC_AUC": 0.7541
    },
    {
     "block": "1",
     "n": 3640,
     "trip_rate": 0.0404,
-    "ROC_AUC": 0.7445
+    "ROC_AUC": 0.7422
    },
    {
     "block": "2",
     "n": 3640,
     "trip_rate": 0.0953,
-    "ROC_AUC": 0.8061
+    "ROC_AUC": 0.8007
    },
    {
     "block": "3",
     "n": 3640,
     "trip_rate": 0.1104,
-    "ROC_AUC": 0.7695
+    "ROC_AUC": 0.7722
    }
   ],
   "grid_station": [
@@ -152,25 +152,25 @@
     "grid_station": "GS2",
     "n": 3276,
     "trip_rate": 0.0668,
-    "ROC_AUC": 0.7747
+    "ROC_AUC": 0.777
    },
    {
     "grid_station": "GS3",
     "n": 2912,
     "trip_rate": 0.0446,
-    "ROC_AUC": 0.7225
+    "ROC_AUC": 0.7228
    },
    {
     "grid_station": "GS4",
     "n": 2912,
     "trip_rate": 0.0886,
-    "ROC_AUC": 0.8036
+    "ROC_AUC": 0.8015
    },
    {
     "grid_station": "GS5",
     "n": 2548,
     "trip_rate": 0.0977,
-    "ROC_AUC": 0.8293
+    "ROC_AUC": 0.8257
    }
   ],
   "category": [
@@ -178,25 +178,25 @@
     "category": "commercial",
     "n": 3640,
     "trip_rate": 0.0714,
-    "ROC_AUC": 0.8204
+    "ROC_AUC": 0.8199
    },
    {
     "category": "industrial",
     "n": 2912,
     "trip_rate": 0.0704,
-    "ROC_AUC": 0.7793
+    "ROC_AUC": 0.7765
    },
    {
     "category": "mixed",
     "n": 2184,
     "trip_rate": 0.1181,
-    "ROC_AUC": 0.7653
+    "ROC_AUC": 0.7631
    },
    {
     "category": "residential",
     "n": 5824,
     "trip_rate": 0.0544,
-    "ROC_AUC": 0.7646
+    "ROC_AUC": 0.7663
    }
   ],
   "critical": [
@@ -204,13 +204,13 @@
     "critical": "0",
     "n": 12740,
     "trip_rate": 0.0613,
-    "ROC_AUC": 0.7758
+    "ROC_AUC": 0.7741
    },
    {
     "critical": "1",
     "n": 1820,
     "trip_rate": 0.1423,
-    "ROC_AUC": 0.8158
+    "ROC_AUC": 0.8187
    }
   ],
   "feeder_id": [
@@ -218,241 +218,241 @@
     "feeder_id": "F01",
     "n": 364,
     "trip_rate": 0.0275,
-    "ROC_AUC": 0.6633
+    "ROC_AUC": 0.6175
    },
    {
     "feeder_id": "F02",
     "n": 364,
     "trip_rate": 0.0522,
-    "ROC_AUC": 0.7924
+    "ROC_AUC": 0.8017
    },
    {
     "feeder_id": "F03",
     "n": 364,
     "trip_rate": 0.0769,
-    "ROC_AUC": 0.7954
+    "ROC_AUC": 0.7871
    },
    {
     "feeder_id": "F04",
     "n": 364,
     "trip_rate": 0.2995,
-    "ROC_AUC": 0.7444
+    "ROC_AUC": 0.7545
    },
    {
     "feeder_id": "F05",
     "n": 364,
     "trip_rate": 0.2665,
-    "ROC_AUC": 0.7277
+    "ROC_AUC": 0.729
    },
    {
     "feeder_id": "F06",
     "n": 364,
     "trip_rate": 0.0302,
-    "ROC_AUC": 0.6111
+    "ROC_AUC": 0.5792
    },
    {
     "feeder_id": "F07",
     "n": 364,
     "trip_rate": 0.1429,
-    "ROC_AUC": 0.7895
+    "ROC_AUC": 0.8025
    },
    {
     "feeder_id": "F08",
     "n": 364,
     "trip_rate": 0.0302,
-    "ROC_AUC": 0.4764
+    "ROC_AUC": 0.5017
    },
    {
     "feeder_id": "F09",
     "n": 364,
     "trip_rate": 0.0632,
-    "ROC_AUC": 0.6985
+    "ROC_AUC": 0.6911
    },
    {
     "feeder_id": "F10",
     "n": 364,
     "trip_rate": 0.1566,
-    "ROC_AUC": 0.777
+    "ROC_AUC": 0.772
    },
    {
     "feeder_id": "F11",
     "n": 364,
     "trip_rate": 0.1016,
-    "ROC_AUC": 0.7271
+    "ROC_AUC": 0.7327
    },
    {
     "feeder_id": "F12",
     "n": 364,
     "trip_rate": 0.1126,
-    "ROC_AUC": 0.5382
+    "ROC_AUC": 0.5336
    },
    {
     "feeder_id": "F13",
     "n": 364,
     "trip_rate": 0.011,
-    "ROC_AUC": 0.6049
+    "ROC_AUC": 0.4139
    },
    {
     "feeder_id": "F14",
     "n": 364,
     "trip_rate": 0.0604,
-    "ROC_AUC": 0.7778
+    "ROC_AUC": 0.7751
    },
    {
     "feeder_id": "F15",
     "n": 364,
     "trip_rate": 0.1209,
-    "ROC_AUC": 0.6999
+    "ROC_AUC": 0.6687
    },
    {
     "feeder_id": "F16",
     "n": 364,
     "trip_rate": 0.0742,
-    "ROC_AUC": 0.7033
+    "ROC_AUC": 0.7226
    },
    {
     "feeder_id": "F17",
     "n": 364,
     "trip_rate": 0.1209,
-    "ROC_AUC": 0.6982
+    "ROC_AUC": 0.6924
    },
    {
     "feeder_id": "F18",
     "n": 364,
     "trip_rate": 0.0714,
-    "ROC_AUC": 0.4813
+    "ROC_AUC": 0.5181
    },
    {
     "feeder_id": "F19",
     "n": 364,
     "trip_rate": 0.044,
-    "ROC_AUC": 0.6442
+    "ROC_AUC": 0.6302
    },
    {
     "feeder_id": "F20",
     "n": 364,
     "trip_rate": 0.0082,
-    "ROC_AUC": 0.6473
+    "ROC_AUC": 0.6787
    },
    {
     "feeder_id": "F21",
     "n": 364,
     "trip_rate": 0.0495,
-    "ROC_AUC": 0.6822
+    "ROC_AUC": 0.6678
    },
    {
     "feeder_id": "F22",
     "n": 364,
     "trip_rate": 0.0412,
-    "ROC_AUC": 0.609
+    "ROC_AUC": 0.6292
    },
    {
     "feeder_id": "F23",
     "n": 364,
     "trip_rate": 0.0165,
-    "ROC_AUC": 0.4967
+    "ROC_AUC": 0.4283
    },
    {
     "feeder_id": "F24",
     "n": 364,
     "trip_rate": 0.0495,
-    "ROC_AUC": 0.7543
+    "ROC_AUC": 0.7877
    },
    {
     "feeder_id": "F25",
     "n": 364,
     "trip_rate": 0.0522,
-    "ROC_AUC": 0.8593
+    "ROC_AUC": 0.8693
    },
    {
     "feeder_id": "F26",
     "n": 364,
     "trip_rate": 0.1511,
-    "ROC_AUC": 0.8093
+    "ROC_AUC": 0.8108
    },
    {
     "feeder_id": "F27",
     "n": 364,
     "trip_rate": 0.0797,
-    "ROC_AUC": 0.7674
+    "ROC_AUC": 0.7614
    },
    {
     "feeder_id": "F28",
     "n": 364,
     "trip_rate": 0.0275,
-    "ROC_AUC": 0.796
+    "ROC_AUC": 0.8285
    },
    {
     "feeder_id": "F29",
     "n": 364,
     "trip_rate": 0.0357,
-    "ROC_AUC": 0.7127
+    "ROC_AUC": 0.6943
    },
    {
     "feeder_id": "F30",
     "n": 364,
     "trip_rate": 0.0495,
-    "ROC_AUC": 0.7447
+    "ROC_AUC": 0.729
    },
    {
     "feeder_id": "F31",
     "n": 364,
     "trip_rate": 0.0137,
-    "ROC_AUC": 0.5409
+    "ROC_AUC": 0.6306
    },
    {
     "feeder_id": "F32",
     "n": 364,
     "trip_rate": 0.0137,
-    "ROC_AUC": 0.9031
+    "ROC_AUC": 0.9404
    },
    {
     "feeder_id": "F33",
     "n": 364,
     "trip_rate": 0.022,
-    "ROC_AUC": 0.5748
+    "ROC_AUC": 0.6127
    },
    {
     "feeder_id": "F34",
     "n": 364,
     "trip_rate": 0.1044,
-    "ROC_AUC": 0.6611
+    "ROC_AUC": 0.6617
    },
    {
     "feeder_id": "F35",
     "n": 364,
     "trip_rate": 0.0302,
-    "ROC_AUC": 0.608
+    "ROC_AUC": 0.5959
    },
    {
     "feeder_id": "F36",
     "n": 364,
     "trip_rate": 0.0577,
-    "ROC_AUC": 0.7872
+    "ROC_AUC": 0.7751
    },
    {
     "feeder_id": "F37",
     "n": 364,
     "trip_rate": 0.022,
-    "ROC_AUC": 0.6822
+    "ROC_AUC": 0.718
    },
    {
     "feeder_id": "F38",
     "n": 364,
     "trip_rate": 0.1016,
-    "ROC_AUC": 0.692
+    "ROC_AUC": 0.6827
    },
    {
     "feeder_id": "F39",
     "n": 364,
     "trip_rate": 0.0522,
-    "ROC_AUC": 0.7919
+    "ROC_AUC": 0.7822
    },
    {
     "feeder_id": "F40",
     "n": 364,
     "trip_rate": 0.0165,
-    "ROC_AUC": 0.5745
+    "ROC_AUC": 0.5731
    }
   ]
  }

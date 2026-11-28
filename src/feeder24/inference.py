@@ -129,7 +129,7 @@ def run_pipeline(test_dir, shared_dir, models_dir, out_dir, log=print):
         subs_b.append(pd.DataFrame({"row_id": XB["row_id"].values, "demand_mw": np.round(XB["pred"].values, 4)}))
         Dhat = XB.pivot_table(index="feeder_id", columns="hour", values="pred").reindex(fids).reindex(columns=range(24)).values
         sp = sel(supply_all); supply = np.vstack([sp[sp["grid_station"] == s].set_index("hour")["available_mw"].reindex(range(24)).values for s in stations])
-        plan = plan_day(Dhat, supply, sidx, w, crit, lib, n_scen=C["n_scenarios"], seed=C["seed"], max_iter=C["max_iter"])
+        plan = plan_day(Dhat, supply, sidx, w, crit, lib, n_scen=C["n_scenarios"], seed=C["seed"], max_iter=C["max_iter"], beam_width=int(C.get("beam_width", 0)))
         r = replay(Dhat, plan, supply, sidx, w, crit); r0 = replay(Dhat, np.zeros_like(plan), supply, sidx, w, crit)
         costs.append({"window_id": wid, "target_day": str(day.date()), "forecast_cost_plan": r.total, "forecast_cost_no_shed": r0.total, **{f"plan_{k}": v for k, v in r.parts.items()}, **r.counts})
         for si, s in enumerate(stations):
