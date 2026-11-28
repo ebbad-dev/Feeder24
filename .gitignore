@@ -15,3 +15,4 @@ ui/npm_install.log
 ui/pip.log
 outputs/api_server.*
 ui/public/assets/aistudio/
+archive_old/outputs_old/
